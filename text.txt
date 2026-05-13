@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>STREEX - Luxury Tech Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#000;
+  color:white;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#111;
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  color:gold;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(to right,#000,#1a1a1a);
+}
+
+.hero h1{
+  color:gold;
+  font-size:40px;
+}
+
+/* PRODUCTS */
+.products{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  padding:20px;
+}
+
+.card{
+  background:#141414;
+  width:220px;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #333;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  border-color:gold;
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+
+button{
+  background:gold;
+  border:none;
+  padding:8px 12px;
+  margin-top:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* CART */
+.cart{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:gold;
+  color:black;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+/* CHECKOUT */
+.checkout{
+  background:#111;
+  margin:20px;
+  padding:20px;
+  border-radius:10px;
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+}
+
+.buyBtn{
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STREEX</div>
+</header>
+
+<div class="hero">
+  <h1>Luxury Tech Store</h1>
+  <p>Watches • Headphones • Tripods</p>
+</div>
+
+<div class="products">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
+    <h3>Luxury Watch</h3>
+    <p>$79</p>
+    <button onclick="add('Watch',79)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1518441902117-f0a0f0b4a0d0?w=400">
+    <h3>Headphone</h3>
+    <p>$59</p>
+    <button onclick="add('Headphone',59)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400">
+    <h3>Tripod</h3>
+    <p>$39</p>
+    <button onclick="add('Tripod',39)">Add to Cart</button>
+  </div>
+
+</div>
+
+<div class="checkout">
+  <h2>Checkout</h2>
+  <div id="list"></div>
+  <h3>Total: $<span id="total">0</span></h3>
+
+  <input id="name" placeholder="Your Name">
+  <input id="phone" placeholder="Phone Number">
+
+  <button class="buyBtn" onclick="checkout()">Place Order</button>
+</div>
+
+<div class="cart">
+🛒 <span id="count">0</span>
+</div>
+
+<script>
+let cart = [];
+let count = 0;
+let total = 0;
+
+function add(name,price){
+  cart.push({name,price});
+  count++;
+  total += price;
+  render();
+}
+
+function render(){
+  document.getElementById("count").innerText = count;
+
+  let html="";
+  cart.forEach(i=>{
+    html += i.name+" - $"+i.price+"<br>";
+  });
+
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("total").innerText = total;
+}
+
+function checkout(){
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if(name=="" || phone==""){
+    alert("Please fill all fields");
+    return;
+  }
+
+  alert("Thank you " + name + "! Order placed.");
+
+  cart = [];
+  count = 0;
+  total = 0;
+  render();
+}
+</script>
+
+</body>
+</html>
